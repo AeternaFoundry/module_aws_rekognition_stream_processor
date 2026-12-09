@@ -37,6 +37,10 @@ Optional:
         - face_search (optional, block):
             - collection_id (required)
             - face_match_threshold (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -87,6 +91,11 @@ EOT
         face_match_threshold = optional(number)
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
